@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Life Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="theme-color" content="#0b1220">
+<style>body{background:#0b1220;color:#e6edf3;font-family:system-ui;text-align:center;padding-top:30vh}a{color:#5eead4;font-size:20px}</style></head>
+<body><img src="icon-512.png" width="96" alt=""><p><a id="go" href="https://script.google.com/macros/s/AKfycbxIemJo9mN9mlzIGB69BYCCh5pNZXRpoaCFRv1QkMFlW5GwxF-TFzWLUsZnXcKVUL7V/exec">Open Life Dashboard</a></p>
+<script>// redirect only when opened from the home-screen icon, so Chrome can still read the icon on the first visit
+if(matchMedia('(display-mode: standalone)').matches||location.hash==='#go')location.replace(document.getElementById('go').href)</script></body></html>
