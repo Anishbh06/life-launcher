@@ -15,7 +15,7 @@ footer{max-width:520px;margin:16px auto 0;text-align:center}
 </style></head><body>
 <header><img src="icon-512.png" alt=""><div><h1>Life</h1><div class="sub" id="hi">Tap where you want to go</div></div></header>
 <div class="grid">
- <a class="t big" data-life=""><i>⚡</i><div><b>Today</b><br><small>what to do now · checklist · log</small></div></a>
+ <a class="t big" data-life="life"><i>⚡</i><div><b>Today</b><br><small>what to do now · checklist · log</small></div></a>
  <a class="t" data-life="study"><i>📚</i><div><b>Study</b><br><small>lesson · timer · ask</small></div></a>
  <a class="t" data-life="quiz"><i>🧠</i><div><b>Quiz</b><br><small>due cards</small></div></a>
  <a class="t" data-gym="today"><i>🏋️</i><div><b>Gym</b><br><small>next workout</small></div></a>
@@ -46,5 +46,7 @@ document.querySelectorAll('a.t').forEach(function(a){
   else{a.href=lifeUrl(a.dataset.life);a.addEventListener('click',function(){a.href=lifeUrl(a.dataset.life)})}});
 var h=new Date().getHours();document.getElementById('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+' – where to?';
 document.getElementById('sync').textContent=gymData()?'Your gym app data goes along with every Life page you open.':'';
-if(location.hash==='#go')location.replace(lifeUrl('')); // old bookmark
+// The icon (standalone) and the gym app's Home button (#go) go straight to Home inside the Life app, carrying the gym data.
+// A plain browser visit shows this grid instead, so Chrome can still read the icon when adding to the home screen.
+if(matchMedia('(display-mode: standalone)').matches||location.hash==='#go')location.replace(lifeUrl(''));
 </script></body></html>
