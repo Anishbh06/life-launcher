@@ -24,6 +24,7 @@ footer{max-width:520px;margin:16px auto 0;text-align:center}
  <a class="t" data-life="looks"><i>✨</i><div><b>Looks</b><br><small>skin · hair</small></div></a>
  <a class="t" data-life="career"><i>💼</i><div><b>Career</b><br><small>jobs · gigs · money</small></div></a>
  <a class="t" data-gym="chat"><i>💬</i><div><b>Gym coach</b><br><small>missed a day? tired?</small></div></a>
+ <a class="t" href="https://anishbh06.github.io/"><i>🌐</i><div><b>Portfolio</b><br><small>anishbh06.github.io</small></div></a>
 </div>
 <footer class="sub" id="sync"></footer>
 <script>
@@ -42,6 +43,7 @@ function gymData(){var S;try{S=JSON.parse(localStorage.getItem('gymcoach.v1'))}c
   return out.length?JSON.stringify({v:1,d:out}):''}
 function lifeUrl(p){var g=gymData(),q=[];if(p)q.push('p='+p);if(g)q.push('g='+encodeURIComponent(g));return LIFE+(q.length?'?'+q.join('&'):'')}
 document.querySelectorAll('a.t').forEach(function(a){
+  if(a.dataset.gym==null&&a.dataset.life==null)return;
   if(a.dataset.gym!=null)a.href=GYM+'#'+a.dataset.gym;
   else{a.href=lifeUrl(a.dataset.life);a.addEventListener('click',function(){a.href=lifeUrl(a.dataset.life)})}});
 var h=new Date().getHours();document.getElementById('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+' – where to?';
