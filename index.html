@@ -1,7 +1,50 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Life Dashboard</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Life</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-512.png"><meta name="theme-color" content="#0b1220">
-<style>body{background:#0b1220;color:#e6edf3;font-family:system-ui;text-align:center;padding-top:30vh}a{color:#5eead4;font-size:20px}</style></head>
-<body><img src="icon-512.png" width="96" alt=""><p><a id="go" href="https://script.google.com/macros/s/AKfycbxIemJo9mN9mlzIGB69BYCCh5pNZXRpoaCFRv1QkMFlW5GwxF-TFzWLUsZnXcKVUL7V/exec">Open Life Dashboard</a></p>
-<script>// redirect only when opened from the home-screen icon, so Chrome can still read the icon on the first visit
-if(matchMedia('(display-mode: standalone)').matches||location.hash==='#go')location.replace(document.getElementById('go').href)</script></body></html>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b1220;color:#e6edf3;font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;max-width:520px;margin:4px auto 18px}header img{width:44px;height:44px;border-radius:12px}
+h1{font-size:22px;margin:0}.sub{color:#8b98a9;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:auto}
+a.t{display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:14px;border-radius:18px;background:#141c2b;border:1px solid #223047;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a.t:active{transform:scale(.97);background:#1a2436}
+a.t i{font-style:normal;font-size:28px}a.t b{font-size:17px}a.t small{color:#8b98a9;font-size:12px}
+a.t.big{grid-column:1/-1;min-height:84px;flex-direction:row;align-items:center;gap:14px;justify-content:flex-start;background:linear-gradient(135deg,#1d3557,#2a1f4f)}
+footer{max-width:520px;margin:16px auto 0;text-align:center}
+</style></head><body>
+<header><img src="icon-512.png" alt=""><div><h1>Life</h1><div class="sub" id="hi">Tap where you want to go</div></div></header>
+<div class="grid">
+ <a class="t big" data-life=""><i>⚡</i><div><b>Today</b><br><small>what to do now · checklist · log</small></div></a>
+ <a class="t" data-life="study"><i>📚</i><div><b>Study</b><br><small>lesson · timer · ask</small></div></a>
+ <a class="t" data-life="quiz"><i>🧠</i><div><b>Quiz</b><br><small>due cards</small></div></a>
+ <a class="t" data-gym="today"><i>🏋️</i><div><b>Gym</b><br><small>next workout</small></div></a>
+ <a class="t" data-gym="food"><i>🍗</i><div><b>Food</b><br><small>log · what to eat</small></div></a>
+ <a class="t" data-life="health"><i>❤️</i><div><b>Health</b><br><small>heart · BP · bloods · weight</small></div></a>
+ <a class="t" data-life="looks"><i>✨</i><div><b>Looks</b><br><small>skin · hair</small></div></a>
+ <a class="t" data-life="career"><i>💼</i><div><b>Career</b><br><small>jobs · gigs · money</small></div></a>
+ <a class="t" data-gym="chat"><i>💬</i><div><b>Gym coach</b><br><small>missed a day? tired?</small></div></a>
+</div>
+<footer class="sub" id="sync"></footer>
+<script>
+var LIFE='https://script.google.com/macros/s/AKfycbxIemJo9mN9mlzIGB69BYCCh5pNZXRpoaCFRv1QkMFlW5GwxF-TFzWLUsZnXcKVUL7V/exec';
+var GYM='https://anishbh06.github.io/gym-coach/';
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+// The Gym coach app saves on this same site, so Home can read it and pass the last 14 days to the Life dashboard (written to your Sheet).
+function gymData(){var S;try{S=JSON.parse(localStorage.getItem('gymcoach.v1'))}catch(e){}
+  if(!S||S.v!==1)return '';var out=[],d=new Date();
+  for(var i=0;i<14;i++){var k=ymd(d);d.setDate(d.getDate()-1);
+    var w=(S.workouts||[]).filter(function(x){return x.date===k})[0],b=(S.body||[]).filter(function(x){return x.date===k})[0],
+      f=(S.food||[]).filter(function(x){return x.date===k}),gl=(S.water||{})[k]||0,
+      kc=f.reduce(function(a,x){return a+(+x.kcal||0)},0),p=f.reduce(function(a,x){return a+(+x.p||0)},0);
+    if(!w&&!b&&!gl&&!f.length)continue;
+    out.push([k,w?String(w.name||'Workout').slice(0,40):'',w&&w.light?1:0,b&&b.weight||'',b&&b.waist||'',gl,Math.round(kc),Math.round(p)])}
+  return out.length?JSON.stringify({v:1,d:out}):''}
+function lifeUrl(p){var g=gymData(),q=[];if(p)q.push('p='+p);if(g)q.push('g='+encodeURIComponent(g));return LIFE+(q.length?'?'+q.join('&'):'')}
+document.querySelectorAll('a.t').forEach(function(a){
+  if(a.dataset.gym!=null)a.href=GYM+'#'+a.dataset.gym;
+  else{a.href=lifeUrl(a.dataset.life);a.addEventListener('click',function(){a.href=lifeUrl(a.dataset.life)})}});
+var h=new Date().getHours();document.getElementById('hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+' – where to?';
+document.getElementById('sync').textContent=gymData()?'Your gym app data goes along with every Life page you open.':'';
+if(location.hash==='#go')location.replace(lifeUrl('')); // old bookmark
+</script></body></html>
